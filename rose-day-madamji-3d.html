@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rose Day for Madam Ji 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #3b002a, #000);
+  color: #fff;
+  overflow-x: hidden;
+  text-align: center;
+  perspective: 1000px;
+}
+
+/* Pages */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 30px 15px;
+}
+.page.active { display: block; }
+
+/* 3D Rose Container */
+.rose-3d {
+  width: 240px;
+  height: 240px;
+  margin: 30px auto;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rotateRose 18s linear infinite;
+}
+
+/* Rose Image */
+.rose-3d img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 25px rgba(255, 0, 80, 0.7))
+    brightness(1.05)
+    saturate(1.3);
+  transform: translateZ(40px);
+}
+
+/* Glow */
+.rose-3d::after {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(255,0,90,.4), transparent 70%);
+  transform: translateZ(-20px);
+  filter: blur(20px);
+}
+
+/* Rotation */
+@keyframes rotateRose {
+  0%   { transform: rotateY(0deg) rotateX(10deg); }
+  50%  { transform: rotateY(180deg) rotateX(-10deg); }
+  100% { transform: rotateY(360deg) rotateX(10deg); }
+}
+
+/* Buttons */
+button {
+  background: linear-gradient(135deg, #ff3366, #b3003c);
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  color: white;
+  font-size: 18px;
+  margin-top: 22px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,0,100,.6);
+  transition: transform 0.3s;
+}
+button:hover { transform: scale(1.07); }
+
+/* Typing */
+#typing {
+  font-size: 18px;
+  line-height: 1.9;
+  max-width: 620px;
+  margin: 20px auto;
+  min-height: 180px;
+  white-space: pre-line;
+}
+
+/* Rose rain */
+.rose {
+  position: fixed;
+  top: -40px;
+  font-size: 26px;
+  animation: fall linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/06/audio_9b0c7e2b5c.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+
+  <div class="rose-3d">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Red_rose_flower.png" alt="Rose">
+  </div>
+
+  <h1>Happy Rose Day</h1>
+  <h2>Madam Ji ❤️</h2>
+
+  <button onclick="goPage2()">Make a Rose 🌹</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+
+  <div id="typing"></div>
+
+  <button onclick="scrollToRose()">Let's dig in 💕</button>
+
+  <div class="rose-3d">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Red_rose_flower.png" alt="Rose">
+  </div>
+
+  <button onclick="roseRain()">Touch the Rose 🌹</button>
+</div>
+
+<script>
+/* Page switch */
+function goPage2() {
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+  startTyping();
+}
+
+/* Romantic typing */
+const text = `Rose Day is not just about a flower for me, Madam Ji.
+
+It’s about the softness of your presence,
+the beauty of your smile,
+and the quiet way you color my life.
+
+Every rose reminds me of you —
+gentle, strong, and unforgettable. 🌹`;
+
+let i = 0;
+
+function startTyping() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+
+    let delay = 120;
+    if (text.charAt(i) === "," || text.charAt(i) === ".") delay = 420;
+    if (text.charAt(i) === "\n") delay = 700;
+
+    i++;
+    setTimeout(startTyping, delay);
+  }
+}
+
+/* Scroll to rose */
+function scrollToRose() {
+  document.querySelectorAll(".rose-3d")[1]
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+/* Rose rain */
+function roseRain() {
+  for (let j = 0; j < 220; j++) {
+    const r = document.createElement("div");
+    r.className = "rose";
+    r.innerHTML = "🌹";
+    r.style.left = Math.random() * 100 + "vw";
+    r.style.animationDuration = 3 + Math.random() * 4 + "s";
+    document.body.appendChild(r);
+    setTimeout(() => r.remove(), 7000);
+  }
+}
+</script>
+
+</body>
+</html>
